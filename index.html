@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe & Restaurant Finder ☕🍽️</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="awning"></div>
+  <h1>☕ Cafe & Restaurant Finder <span class="steam">~</span></h1>
+  <p class="tag">Sniff out the coziest cafes & tastiest restaurants near you! 🇮🇳</p>
+</header>
+<main>
+  <section class="controls card">
+    <div class="row"><button id="locate" class="btn">📍 Use my location</button>
+      <input id="place" placeholder="Type area + city, e.g. Connaught Place, Delhi"><button id="go" class="btn">Search</button>
+      <label><input type="checkbox" id="india" checked> 🇮🇳 India only</label></div>
+    <div class="row"><input id="query" placeholder="Filter by name or cuisine…">
+      <label>Sort <select id="sort"><option value="score">⭐ Recommended</option><option value="distance">Nearest</option><option value="name">A → Z</option><option value="mine">My ratings</option></select></label>
+      <label>Type <select id="typeFilter"><option value="">All</option><option value="cafe">☕ Cafe</option><option value="restaurant">🍽️ Restaurant</option><option value="fast food">🍔 Fast Food</option><option value="bakery">🧁 Bakery</option><option value="sweet shop">🍬 Sweet Shop</option><option value="tea stall">🫖 Tea Stall</option><option value="juice bar">🧃 Juice Bar</option><option value="ice cream">🍦 Ice Cream</option><option value="dhaba">🥘 Dhaba</option></select></label></div>
+    <div class="row">
+      <label><input type="checkbox" id="openNow"> 🕒 Open now</label><label><input type="checkbox" id="wifi"> 📶 Wi-Fi</label><label><input type="checkbox" id="outdoor"> 🌳 Outdoor</label><label><input type="checkbox" id="veg"> 🥬 Veg</label><label><input type="checkbox" id="delivery"> 🛵 Delivery</label>
+      <label>Radius <b id="rv">3</b> km <input id="radius" type="range" min="1" max="15" value="3"></label></div>
+    <div class="row"><button id="surprise" class="btn">🎲 Surprise me</button><button id="csv" class="btn">⬇ Download list</button><span id="count"></span></div>
+  </section>
+  <div id="status" class="status">👋 Type your city above or tap "Use my location".</div>
+  <div id="alts"></div>
+  <div class="split"><section id="list"></section><section id="map" class="card"></section></div>
+  <footer>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Scores are our own estimate, not customer reviews.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="lib.js"></script><script src="app.js"></script>
+</body></html>
